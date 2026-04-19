@@ -1,0 +1,32 @@
+#!/bin/sh
+
+MEMUSED="$(LANG=C free -m | awk '/^Mem:/{print $3}')"
+HOSTNME="$(hostname)"
+USERNME="$(whoami)"
+PRETTYN="$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME")"
+BARLNGT="$(( ${#PRETTYN} + 9 ))"
+SHELLNM="$(ps -p "$PPID" -o comm=)"
+UPTIMES="$(awk '{printf("%d", $1/60)}' /proc/uptime)"
+KERNELV="$(uname -r)"
+CPUARCH="$(uname -m)"
+MEMTOTL="$(LANG=C free -m | awk '/^Mem:/{print $2}')"
+
+printf "\033[1;34m%s\033[0m\e[38;5;214m@\e[0m\033[1;34m%s\033[0m\n" "$USERNME" "$HOSTNME"
+printf '\033[31m%*s\033[0m\n' "$BARLNGT" '' | tr ' ' '='
+printf "\e[32mOS Name: %s\n" "$PRETTYN"
+printf "Kernel: %s\n" "$KERNELV"
+printf "Architecture: %s\n" "$CPUARCH"
+printf "Shell: %s\n" "$SHELLNM"
+printf "Memory: %s / %s MB\n" "$MEMUSED" "$MEMTOTL"
+printf "Uptime: %s Min\e[0m\n" "$UPTIMES"
+
+unset MEMUSED
+unset HOSTNME
+unset USERNME
+unset PRETTYN
+unset BARLNGT
+unset SHELLNM
+unset UPTIMES
+unset KERNELV
+unset CPUARCH
+unset MEMTOTL
